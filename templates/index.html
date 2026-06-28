@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Upload Leaf Image{% endblock %}
+
+{% block content %}
+    <h2 style="margin-top:0;">Diagnose a Leaf</h2>
+    <p style="color:#555; font-size:0.95rem;">
+        Upload a clear photo of a single leaf. The model will analyze it and
+        predict whether the plant is healthy or affected by a disease.
+    </p>
+
+    <form action="{{ url_for('predict') }}" method="post" enctype="multipart/form-data">
+        <label for="leaf_image" style="display:block; margin-bottom:8px; font-weight:bold;">
+            Choose a leaf image (PNG/JPG)
+        </label>
+        <input
+            type="file"
+            id="leaf_image"
+            name="leaf_image"
+            accept=".png,.jpg,.jpeg"
+            required
+            style="width:100%; padding:10px; border:1px solid #ccc; border-radius:8px; margin-bottom:18px;"
+        >
+        <button type="submit" class="button" style="width:100%;">Detect Disease</button>
+    </form>
+
+    <div style="margin-top:24px; font-size:0.85rem; color:#777; border-top:1px solid #eee; padding-top:14px;">
+        Tip: For best results, photograph the leaf against a plain background
+        in good lighting, with the leaf filling most of the frame.
+    </div>
+{% endblock %}

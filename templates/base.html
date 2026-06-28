@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Leaf Disease Detection{% endblock %}</title>
+    <style>
+        :root {
+            --leaf-dark: #1f3d2b;
+            --leaf-mid: #2f6b3f;
+            --leaf-bright: #5fa85d;
+            --bark: #3a2e22;
+            --cream: #f6f3ea;
+            --warn: #b54834;
+            --shadow: rgba(31, 61, 43, 0.15);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+            background: var(--cream);
+            color: var(--leaf-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--leaf-dark), var(--leaf-mid));
+            color: var(--cream);
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: 0 4px 14px var(--shadow);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        header .leaf-icon {
+            font-size: 1.6rem;
+            margin-right: 8px;
+        }
+
+        header p {
+            margin: 6px 0 0;
+            font-size: 0.95rem;
+            opacity: 0.85;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            background: var(--leaf-dark);
+            padding: 10px;
+        }
+
+        nav a {
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 0.9rem;
+            opacity: 0.85;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 2px;
+        }
+
+        nav a:hover {
+            opacity: 1;
+            border-bottom-color: var(--leaf-bright);
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 14px;
+            padding: 36px;
+            max-width: 520px;
+            width: 100%;
+            box-shadow: 0 8px 24px var(--shadow);
+            border: 1px solid #e6e0cf;
+        }
+
+        .flash {
+            background: #fbe9e5;
+            color: var(--warn);
+            border: 1px solid var(--warn);
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            font-size: 0.9rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 16px;
+            font-size: 0.8rem;
+            color: var(--bark);
+            opacity: 0.7;
+        }
+
+        a.button, button.button {
+            display: inline-block;
+            background: var(--leaf-mid);
+            color: #fff;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.2s ease;
+        }
+
+        a.button:hover, button.button:hover {
+            background: var(--leaf-dark);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1><span class="leaf-icon">&#127807;</span>Leaf Disease Detection</h1>
+        <p>Upload a leaf photo and get an instant AI-based diagnosis</p>
+    </header>
+
+    <nav>
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+    </nav>
+
+    <main>
+        <div class="card">
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="flash">{{ message }}</div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer>
+        Leaf Disease Detection Flask App &mdash; Internship Project
+    </footer>
+</body>
+</html>

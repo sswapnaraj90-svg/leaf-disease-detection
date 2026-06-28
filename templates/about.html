@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+
+{% block content %}
+    <h2 style="margin-top:0;">About This Project</h2>
+    <p style="color:#444; line-height:1.6;">
+        <strong>Leaf Disease Detection</strong> is a web application built with
+        Flask and a Convolutional Neural Network (CNN) trained using TensorFlow/Keras.
+        Users upload a photo of a plant leaf, and the app predicts whether the
+        leaf is healthy or affected by one of several common diseases.
+    </p>
+
+    <h3>How it works</h3>
+    <ol style="color:#444; line-height:1.7;">
+        <li>An image is uploaded through the web interface.</li>
+        <li>The image is resized and normalized to match the model's input format.</li>
+        <li>The trained CNN processes the image and outputs a probability for each disease class.</li>
+        <li>The class with the highest probability is shown to the user, along with a confidence score.</li>
+    </ol>
+
+    <h3>Tech stack</h3>
+    <ul style="color:#444; line-height:1.7;">
+        <li>Python &amp; Flask &mdash; web server and routing</li>
+        <li>TensorFlow / Keras &mdash; CNN model training and inference</li>
+        <li>HTML / CSS (Jinja2 templates) &mdash; front-end interface</li>
+    </ul>
+
+    <a href="{{ url_for('index') }}" class="button" style="width:100%; text-align:center; margin-top:10px;">
+        Back to Home
+    </a>
+{% endblock %}
